@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#15100d">
+<meta name="theme-color" content="#141d18">
 <title>Figaros barber, Hoogstraat 22 Mechelen (voorbeeld)</title>
 <meta name="description" content="Voorbeeld van een website voor Figaros barber in Mechelen.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315100d'/%3E%3Cpath d='M11 5h10v22H11z' fill='%23f1e6d6'/%3E%3Cpath d='M11 13l10-6v6l-10 6zM11 25l10-6v6l-3 2h-7z' fill='%239a3431'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141d18'/%3E%3Cpath d='M11 5h10v22H11z' fill='%23f1e6d6'/%3E%3Cpath d='M11 13l10-6v6l-10 6zM11 25l10-6v6l-3 2h-7z' fill='%239a3431'/%3E%3C/svg%3E">
 <link rel="preload" href="letters/castoro.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Castoro;src:url(letters/castoro.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Castoro;font-style:italic;src:url(letters/castoro-cursief.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Jost;font-weight:400 700;src:url(letters/jost.woff2) format('woff2');font-display:swap}
 :root{
-  --nacht:#15100d; --hout:#211813; --lijn:#4a3a30;
-  --papier:#f1e6d6; --inkt:#231914; --zacht:#c4b19c;
+  --nacht:#141d18; --lijn:#3b4b41;
+  --papier:#f1e6d6; --inkt:#231914; --zacht:#c3c4b0;
   --leer:#8f302d; --leer-licht:#a63c38;
   --rand:clamp(22px,6vw,96px);
 }
@@ -30,14 +30,14 @@ a{color:inherit}
 
 .voorbeeld{position:relative;z-index:3;background:var(--papier);color:var(--inkt);text-align:center;font-size:15px;line-height:1.35;padding:9px 16px}
 
-.held{position:relative;height:calc(100svh - 118px);min-height:520px;max-height:1000px;overflow:hidden;isolation:isolate}
+.held{position:relative;height:max(calc(100svh - 118px),190vw);max-height:1330px;overflow:hidden;isolation:isolate}
 .held picture,.held img{position:absolute;inset:0;width:100%;height:100%}
-.held img{object-fit:cover;object-position:50% 100%;animation:lamp 1.5s .15s both}
-.held::after{content:'';position:absolute;inset:0;background:linear-gradient(#15100d80,#15100d40 42%,transparent 60%,#15100d 100%)}
+.held img{object-fit:cover;object-position:50% 100%;animation:zon 1.4s both}
+.held::after{content:'';position:absolute;inset:0;background:linear-gradient(#141d1859,transparent 38%,transparent 90%,#141d18)}
 .held-tekst{position:relative;z-index:2;padding:clamp(30px,6svh,64px) var(--rand)}
 h1{font-size:clamp(76px,23vw,220px);line-height:.86;letter-spacing:-.035em;margin-left:-.03em}
 h1 span{display:block;font-size:.31em;font-style:italic;letter-spacing:-.01em;line-height:1.2;margin:.42em 0 0 .1em}
-@keyframes lamp{0%{filter:brightness(.12)}22%{filter:brightness(.7)}30%{filter:brightness(.25)}100%{filter:brightness(1)}}
+@keyframes zon{from{filter:brightness(.6)}to{filter:brightness(1)}}
 
 .nu{display:inline-flex;align-items:center;gap:10px;margin-top:20px;font-size:19px;font-weight:500}
 .nu::before{content:'';width:11px;height:11px;border-radius:50%;background:var(--zacht)}
@@ -48,7 +48,7 @@ h1 span{display:block;font-size:.31em;font-style:italic;letter-spacing:-.01em;li
 .vol{background:var(--leer);color:#fff6ea}
 .rand{border:1.5px solid var(--papier)}
 .held .knoppen{display:none}
-.balk{position:fixed;z-index:5;inset:auto 0 0;display:grid;grid-template-columns:1.5fr 1fr;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--nacht);border-top:1px solid var(--lijn)}
+.balk{position:fixed;z-index:5;inset:auto 0 0;display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--nacht);border-top:1px solid var(--lijn)}
 .balk .knop{padding:0 8px;white-space:nowrap;font-size:clamp(16px,4.7vw,18px)}
 
 .papier{background:var(--papier);color:var(--inkt)}
@@ -75,11 +75,13 @@ tr[data-vandaag] th,tr[data-vandaag] td{font-weight:600;border-color:var(--papie
 footer{padding:34px var(--rand) 40px;color:var(--zacht);font-size:16px;max-width:70ch}
 
 @media(hover:hover){.vol:hover{background:var(--leer-licht)}.rand:hover{background:#f1e6d61f}.licht:hover{background:#fff6ea}}
+@media(max-width:359px){.held-tekst{padding-top:20px}.nu{margin-top:12px;font-size:17px}}
 @media(min-width:700px){
   body{padding-bottom:0}
   .balk{display:none}
   .held{height:min(calc(100svh - 40px),860px)}
-  .held::after{background:linear-gradient(90deg,#15100dd9,#15100d66 50%,transparent 72%),linear-gradient(transparent 80%,#15100d)}
+  .held::after{background:linear-gradient(90deg,#141d188c,#141d1840 45%,transparent 60%),linear-gradient(transparent 88%,#141d18)}
+  .held img{object-position:60% 100%}
   .held-tekst{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
   h1{font-size:clamp(120px,15.5vw,220px)}
   .held .knoppen{display:flex;gap:12px;margin-top:32px}
@@ -87,6 +89,7 @@ footer{padding:34px var(--rand) 40px;color:var(--zacht);font-size:16px;max-width
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.held img{animation:none}.knop{transition:none}}
 </style>
+<link rel="stylesheet" href="afspraak.css">
 </head>
 <body>
 <p class="voorbeeld">Voorbeeld door Salih, niet de echte website</p>
@@ -94,14 +97,15 @@ footer{padding:34px var(--rand) 40px;color:var(--zacht);font-size:16px;max-width
 <main>
   <header class="held">
     <picture>
-      <source media="(min-width:700px)" srcset="beeld/stoel-breed.webp">
-      <img src="beeld/stoel-staand.webp" alt="Rode leren barbierstoel onder een lamp voor een bakstenen muur" fetchpriority="high">
+      <source media="(min-width:700px)" srcset="beeld/zaak-breed.webp">
+      <img src="beeld/zaak-staand.webp" alt="Rode leren barbierstoel voor een ronde spiegel en een groene muur in de zon" fetchpriority="high">
     </picture>
     <div class="held-tekst">
       <h1>Figaros <span>barber in Mechelen</span></h1>
       <p class="nu" data-nu></p>
       <div class="knoppen">
-        <a class="knop vol" data-bel></a>
+        <a class="knop vol" href="#afspraak" data-naar-afspraak="Afspraak maken">Afspraak maken</a>
+        <a class="knop rand" data-bel></a>
         <a class="knop rand" data-route target="_blank" rel="noopener">Route</a>
       </div>
     </div>
@@ -113,8 +117,38 @@ footer{padding:34px var(--rand) 40px;color:var(--zacht);font-size:16px;max-width
     <p class="noot">Dit zijn voorbeelden. Hier komen jullie eigen diensten en prijzen.</p>
   </section>
 
+  <section class="afspraak" id="afspraak">
+    <h2>Afspraak</h2>
+    <form data-form tabindex="-1" novalidate>
+      <fieldset><legend>Wat mag het zijn?</legend><div class="keuzes" data-dienstkeuze></div></fieldset>
+      <fieldset><legend>Welke dag?</legend><div class="keuzes dagen" data-dagkeuze></div></fieldset>
+      <fieldset data-uurvak hidden><legend>Hoe laat?</legend><div class="keuzes tijden" data-uurkeuze></div></fieldset>
+      <label class="naam"><span>Je naam</span><input name="naam" autocomplete="given-name" maxlength="40"></label>
+      <p class="fout" role="alert" data-fout></p>
+      <button class="knop vol" type="submit">Afspraak vastleggen</button>
+    </form>
+    <div class="kaart" data-kaart tabindex="-1" hidden>
+      <p data-kaart-naam></p>
+      <strong><span data-kaart-dag></span><span data-kaart-uur></span></strong>
+      <p data-kaart-dienst></p>
+      <div class="knoppen"><button class="knop rand" type="button" data-annuleer>Afspraak annuleren</button></div>
+      <div data-vraag hidden>
+        <p class="vraag">Wil je deze afspraak annuleren?</p>
+        <div class="knoppen">
+          <button class="knop vol" type="button" data-zeker>Ja, annuleren</button>
+          <button class="knop rand" type="button" data-houden>Nee, houden</button>
+        </div>
+      </div>
+    </div>
+    <div class="kaart" data-weg tabindex="-1" hidden>
+      <strong>Je afspraak is geannuleerd</strong>
+      <div class="knoppen"><button class="knop vol" type="button" data-opnieuw>Nieuwe afspraak maken</button></div>
+    </div>
+    <p class="noot">Dit is een voorbeeld. Er gaat geen afspraak naar de zaak.</p>
+  </section>
+
   <section class="uren">
-    <img src="beeld/gereedschap.webp" width="1200" height="890" loading="lazy" alt="Scheermes, schaar, kam en scheerkwast op een houten plank">
+    <img src="beeld/knippen.webp" width="1400" height="1050" loading="lazy" alt="Kapper knipt het haar van een man met schaar en kam">
     <div>
       <h2>Openingsuren</h2>
       <table><tbody data-uren></tbody></table>
@@ -135,11 +169,13 @@ footer{padding:34px var(--rand) 40px;color:var(--zacht);font-size:16px;max-width
 <footer>Voorbeeldsite. De foto's zijn sfeerbeelden, gemaakt met AI. In de echte site komen foto's van de zaak zelf.</footer>
 
 <nav class="balk" aria-label="Snel contact">
-  <a class="knop vol" data-bel></a>
+  <a class="knop vol" href="#afspraak" data-naar-afspraak="Afspraak">Afspraak</a>
+  <a class="knop rand" data-bel="Bel"></a>
   <a class="knop rand" data-route target="_blank" rel="noopener">Route</a>
 </nav>
 
 <script src="gegevens.js"></script>
+<script src="afspraak.js" defer></script>
 <script>
 (() => {
   const G = window.GEGEVENS;
@@ -184,7 +220,8 @@ footer{padding:34px var(--rand) 40px;color:var(--zacht);font-size:16px;max-width
 
   alle('[data-bel]').forEach((el) => {
     el.href = `tel:${G.telefoonLink}`;
-    el.textContent = `Bel ${G.telefoon}`;
+    el.textContent = el.dataset.bel || `Bel ${G.telefoon}`;
+    el.setAttribute('aria-label', `Bel ${G.telefoon}`);
   });
   alle('[data-route]').forEach((el) => { el.href = G.route; });
 

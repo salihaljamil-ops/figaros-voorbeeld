@@ -1,0 +1,41 @@
+.afspraak{background:#2b4336;color:var(--papier)}
+.afspraak [hidden]{display:none}
+.afspraak form,.afspraak [tabindex]{outline:none}
+.afspraak form{max-width:780px;margin-top:34px}
+.afspraak fieldset{border:0;padding:0;margin:0 0 34px;min-width:0}
+.afspraak legend,.naam span{display:block;padding:0;margin-bottom:12px;font-size:20px;font-weight:600}
+
+.keuzes{display:flex;flex-wrap:wrap;gap:10px}
+.keuzes label{position:relative;cursor:pointer}
+.keuzes input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.keuzes label>span{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 18px;border:1.5px solid #8ea395;border-radius:4px;font-size:18px;font-variant-numeric:tabular-nums;transition:background-color .15s,color .15s}
+.keuzes input:checked+span{background:var(--papier);border-color:var(--papier);color:var(--inkt);font-weight:600}
+.keuzes input:focus-visible+span{outline:3px solid var(--papier);outline-offset:3px}
+
+.dagen{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:-6px calc(var(--rand)*-1);padding:6px var(--rand)}
+.dagen::-webkit-scrollbar{display:none}
+.dagen label{flex:0 0 68px}
+.dagen label>span{flex-direction:column;min-height:92px;padding:0;line-height:1.25}
+.dagen label>span>span:nth-child(2){font:400 30px/1.1 Castoro,Georgia,serif}
+
+.tijden{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}
+.tijden label>span{padding:0}
+
+.naam{display:block;max-width:420px}
+.naam input{width:100%;height:54px;padding:0 16px;border:0;border-radius:4px;background:var(--papier);color:var(--inkt);font:500 18px Jost,sans-serif}
+.fout{min-height:28px;margin:12px 0;font-weight:600;color:#ffd0b8}
+.afspraak button{border:0;font-family:inherit;cursor:pointer}
+.afspraak button.rand{background:none;border:1.5px solid var(--papier);color:var(--papier)}
+
+.kaart{max-width:520px;margin-top:34px;padding:clamp(26px,6vw,40px);background:var(--papier);color:var(--inkt);border-radius:4px}
+.kaart strong{display:block;margin:8px 0 14px;font:400 clamp(34px,8vw,46px)/1.06 Castoro,Georgia,serif}
+.kaart strong span{display:block}
+.kaart .knoppen{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.kaart button.rand{border-color:var(--inkt);color:var(--inkt)}
+.kaart :focus-visible{outline-color:var(--leer)}
+.vraag{margin-top:26px;font-weight:600}
+
+@media(hover:hover){.keuzes label:hover input:not(:checked)+span{background:#f1e6d61f}.kaart button.rand:hover{background:#23191414}}
+@media(min-width:900px){.dagen{flex-wrap:wrap;margin:0;padding:0;overflow:visible}}
+@media(prefers-reduced-motion:reduce){.keuzes label>span{transition:none}}
+@media(min-width:700px) and (max-width:999px){.held [data-route]{display:none}}
